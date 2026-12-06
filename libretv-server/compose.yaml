@@ -1,0 +1,12 @@
+services:
+  libretv:
+    image: ghcr.io/librespark/libretv:2.24.1
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      PASSWORD: ${PASSWORD:?Set PASSWORD in .env}
+      PROXY_SECRET: ${PROXY_SECRET:?Set PROXY_SECRET in .env}
+      DEFAULT_SOURCES: '[]'
+      DEFAULT_LIVE_SOURCES: '[]'
+      DEFAULT_SUBSCRIPTIONS: '[]'
